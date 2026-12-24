@@ -896,13 +896,16 @@ describe('config', () => {
       answer_api_cache: true,
       answer_api_timeout: 30,
       stt_enabled: false,
-      tts_engine: 'off',
+      tts_engine: 'custom',
       tts_model: 'tts-1',
-      tts_voice: 'alloy',
+      tts_voice: 'en-US-AriaNeural',
+      tts_custom_url: 'http://127.0.0.1:18765/tts',
       auto_submit: true,
       video_playback_rate: 2,
       exclude_ungraded: false,
       vocab_record_enabled: true,
+      rate_limit_auto_resume: true,
+      rate_limit_wait_minutes: 3,
     });
   });
 
@@ -933,7 +936,7 @@ describe('config', () => {
     expect(() => validateConfig({ target_accuracy: true })).toThrow(/目标正确率/);
     expect(validateConfig({ answer_api_timeout: 1 }).answer_api_timeout).toBe(5);
     expect(validateConfig({ answer_api_timeout: 'bad' }).answer_api_timeout).toBe(30);
-    expect(validateConfig({ tts_engine: 'bogus' }).tts_engine).toBe('off');
+    expect(validateConfig({ tts_engine: 'bogus' }).tts_engine).toBe('custom');
     // temperature 与其它数值字段一致钳制到 0–2，避免非法值落盘后设置页无法保存
     expect(validateConfig({ temperature: 5 }).temperature).toBe(2);
     expect(validateConfig({ temperature: -1 }).temperature).toBe(0);

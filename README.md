@@ -9,15 +9,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/YSJohnson/UnipusAI-Helper/releases"><img alt="Userscript" src="https://img.shields.io/badge/userscript-v1.0.0--rc.1-007AFF"></a>
+  <a href="https://github.com/zxh-350/UnipusAI-Helper/tree/userscript-dist"><img alt="Userscript" src="https://img.shields.io/badge/userscript-v1.0.1--fork.1-007AFF"></a>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-AGPLv3-blue.svg"></a>
-  <img alt="Release 下载量" src="https://img.shields.io/github/downloads/YSJohnson/UnipusAI-Helper/total?label=Release%20%E4%B8%8B%E8%BD%BD%E9%87%8F&color=brightgreen">
-  <img alt="jsDelivr 加载量" src="https://img.shields.io/jsdelivr/gh/hy/YSJohnson/UnipusAI-Helper?label=jsDelivr%20%E5%8A%A0%E8%BD%BD%E9%87%8F&color=blue">
+  <a href="https://github.com/YSJohnson/UnipusAI-Helper/pull/198"><img alt="Upstream PR" src="https://img.shields.io/badge/upstream%20PR-%23198-28A745"></a>
+  <a href="https://github.com/zxh-350/UnipusAI-Helper/raw/userscript-dist/unipus-ai-helper.user.js"><img alt="Install" src="https://img.shields.io/badge/%E4%B8%80%E9%94%AE%E5%AE%89%E8%A3%85-Fork%E5%A2%9E%E5%BC%BA%E7%89%88-007AFF"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/YSJohnson/UnipusAI-Helper/releases/latest/download/unipus-ai-helper.user.js"><b>一键安装脚本</b></a> ·
-  <a href="https://ysjohnson.github.io/UnipusAI-Helper/"><b>在线交互体验</b></a> ·
+  <a href="https://github.com/zxh-350/UnipusAI-Helper/raw/userscript-dist/unipus-ai-helper.user.js"><b>一键安装脚本（本 Fork 版）</b></a> ·
+  <a href="https://cdn.jsdelivr.net/gh/zxh-350/UnipusAI-Helper@userscript-dist/unipus-ai-helper.user.js"><b>jsDelivr 镜像安装</b></a> ·
+  <a href="#本-fork-修正与增强内容">修正内容</a> ·
   <a href="#快速开始">快速开始</a> ·
   <a href="#使用指南">使用指南</a> ·
   <a href="#支持题型">支持题型</a> ·
@@ -44,10 +45,10 @@
 
 | 修正的问题 | 本 Fork 改动内容 | 使用方式 |
 | --- | --- | --- |
-| **无样音口语 / 录音题因 `TTS 已关闭` 失败**（如 `Passage 2-1`） | 新增免 API Key 的本地免费 TTS 服务（[local_tts_server.py](local_tts_server.py) / [启动本地TTS服务.bat](启动本地TTS服务.bat)，Edge-TTS 优先 + Windows SAPI5 离线兜底），工作台设置页新增「本地免费 TTS」一键预设并在关闭 TTS 时输出明确提示 | 双击运行 `启动本地TTS服务.bat`，在设置 → 语音识别与合成中选「本地免费 TTS」并保存 |
+| **无样音口语 / 录音题因 `TTS 已关闭` 失败**（如 `Passage 2-1`） | 脚本**默认自动开启本地免费 TTS**（`http://127.0.0.1:18765/tts`），配套免 Key 本地服务（[local_tts_server.py](local_tts_server.py) / [启动本地TTS服务.bat](启动本地TTS服务.bat) / [设置TTS开机自启.bat](设置TTS开机自启.bat)，Edge-TTS 优先 + Windows SAPI5 离线兜底） | 双击一次 `设置TTS开机自启.bat`（后台静默自启无黑框），或按需双击 `启动本地TTS服务.bat`；脚本内无需额外配置即可自动合成语音 |
 | **之前未满时长已交卷的题目被判 `already_done` 直接跳过** | 新增 **「重做已提交题」**（`force_redo_submitted`，默认关闭）：支持 v2 / v3 已提交与解析视图自动点击「重新作答」重新交卷，批量选择混合状态时保留已完成勾选 | 需补交未计分板块时在设置页开启「重做已提交题」，补完后再关闭即可 |
 | **「学习时长 + 挂满后提交」多轮提前交卷 / 50% 过关线未适配** | 多轮轮播计划改为仅在各题**最后一轮**挂满后再触发提交；恢复批量挂满提交的低分重做；将 v3 正确率拒绝提示正则泛化为 `未达到 XX%`；为 50%–60% 目标正确率补充 50% 错题下限保护；遇到「本单元学习时间」提示弹窗时输出日志告警 | 切换到「学习时长」模式并勾选「挂满后提交」，按平台要求填足时长后运行 |
-| **触发平台提交限流（`600001` / `600002`）停跑需手动点击继续** | 新增 **「限流自动续跑」**（`rate_limit_auto_resume`，默认关闭）与 **「限流冷却 (分钟)」**（`rate_limit_wait_minutes`，范围 1–60，默认 `3` 分钟），冷却期间顶部横幅显示实时倒计时，支持随时点「停止处理」取消 | 在设置页开启「限流自动续跑」并按需调整冷却分钟数后保存 |
+| **触发平台提交限流（`600001` / `600002`）停跑需手动点击继续** | 新增 **「限流自动续跑」**（`rate_limit_auto_resume`，**默认开启**）与 **「限流冷却 (分钟)」**（`rate_limit_wait_minutes`，范围 1–60，默认 `3` 分钟），冷却期间顶部横幅显示实时倒计时，支持随时点「停止处理」取消 | 安装即默认生效（3 分钟后自动续跑），也可在设置页调整冷却分钟数或关闭 |
 
 **本 Fork 本地构建最新脚本：**
 
@@ -82,20 +83,21 @@ Edge / Chrome 首次使用需打开 `edge://extensions/`（或 `chrome://extensi
 
 ### 2. 安装脚本
 
-- **安装本 Fork 增强版（推荐，含上述全部修复与新功能）**—— 本地从源码构建（Node.js 18+）：
-  ```bash
-  git clone https://github.com/zxh-350/UnipusAI-Helper.git
-  cd UnipusAI-Helper/userscript && npm ci && npm run build
-  # 构建产物输出至仓库根目录 dist/unipus-ai-helper.user.js，直接拖进浏览器确认覆盖安装即可
-  ```
-- **或安装上游最新正式版（不含本 Fork 新增特性，待 [PR #198](https://github.com/YSJohnson/UnipusAI-Helper/pull/198) 合并）**：
-  - **[安装上游 `unipus-ai-helper.user.js`（Latest）](https://github.com/YSJohnson/UnipusAI-Helper/releases/latest/download/unipus-ai-helper.user.js)**
+点击下方链接，在弹出的脚本管理器页面确认安装本 Fork 增强版（`v1.0.1-fork.1`，已内置上述全部修复与默认设置，后续自动从本仓库同步更新）：
+
+- **[一键安装 `unipus-ai-helper.user.js`（本 Fork 最新版）](https://github.com/zxh-350/UnipusAI-Helper/raw/userscript-dist/unipus-ai-helper.user.js)**
+- **[jsDelivr 国内镜像安装](https://cdn.jsdelivr.net/gh/zxh-350/UnipusAI-Helper@userscript-dist/unipus-ai-helper.user.js)**
 
 <details>
-<summary>开发架构与测试命令</summary>
+<summary>从源码本地构建与测试</summary>
 
-- 在 `userscript/` 目录下运行 `npm run check` 可执行完整类型检查（`tsc --noEmit`）、构建打包与全部 785 项单元测试。
-- 开发架构、配置项与调试说明见 [userscript/README.md](userscript/README.md)。
+```bash
+git clone https://github.com/zxh-350/UnipusAI-Helper.git
+cd UnipusAI-Helper/userscript && npm ci && npm run check
+# 构建产物输出至仓库根目录 dist/unipus-ai-helper.user.js，直接拖进浏览器覆盖安装即可
+```
+
+开发架构、配置项与调试说明见 [userscript/README.md](userscript/README.md)。上游原版见 [YSJohnson/UnipusAI-Helper](https://github.com/YSJohnson/UnipusAI-Helper)（相关改动已提交 [PR #198](https://github.com/YSJohnson/UnipusAI-Helper/pull/198)）。
 
 </details>
 
@@ -120,9 +122,9 @@ Edge / Chrome 首次使用需打开 `edge://extensions/`（或 `chrome://extensi
 大模型用于做主观题 / 开启 AI 兜底的题目，建议填写：
 
 - **主观题 / AI 兜底**：切到工作台 **「设置」** 页 → 在 **「选择提供商」** 中选用预设（或保持自定义 OpenAI 兼容接口）→ 填写 **接口地址**、**API Key** 与 **模型名称**（也可点击 **「拉取模型清单」** 直接选择）→ 点击 **「测试接口」** 确认连通 → 点击 **「保存配置」**。
-- **免 Key 本地免费 TTS（解决无样音口语 / 录音题 `TTS 已关闭` 报错）**：
-  1. 双击仓库根目录的 [`启动本地TTS服务.bat`](启动本地TTS服务.bat)（或运行 `py local_tts_server.py`，需 Python 3.9+；安装 `pip install edge-tts` 可启用微软神经网络人声 `en-US-AriaNeural`，断网或未装时自动回落本机 Windows SAPI5 英语语音），保持黑框窗口开启。
-  2. 在工作台 **「设置」→「语音识别与合成 (STT / TTS)」→「TTS 预设」** 选择 **「本地免费 TTS（Edge / Windows SAPI5，免 Key）」** 并点击 **「保存配置」**。
+- **免 Key 本地免费 TTS（脚本已默认开启，解决无样音口语 / 录音题报错）**：
+  1. 推荐双击一次仓库根目录的 [`设置TTS开机自启.bat`](设置TTS开机自启.bat)（会在 Windows 启动项写入静默后台脚本并立即启动，无黑框窗口；随时可用 [`取消TTS开机自启.bat`](取消TTS开机自启.bat) 撤销），也可按需临时双击 [`启动本地TTS服务.bat`](启动本地TTS服务.bat)。
+  2. 脚本默认已开启 **「本地免费 TTS（Edge / Windows SAPI5，免 Key）」**（`http://127.0.0.1:18765/tts`）；如果你此前安装过旧版且保留了旧配置，可在设置页点击 **「恢复默认」** 或在 **「语音识别与合成 (STT / TTS)」→「TTS 预设」** 选中「本地免费 TTS」并保存。
 - **按需扩展**：带图题可在「更多模型参数」中开启 **「题目截图答题」** 并搭配多模态模型；听力转写或云端语音合成亦可在 **「语音识别与合成 (STT / TTS)」** 中选用腾讯云 ASR / 硅基流动 / OpenAI / Groq 预设。
 
 ### 2. 进入课程目录页并扫描任务
@@ -140,7 +142,7 @@ Edge / Chrome 首次使用需打开 `edge://extensions/`（或 `chrome://extensi
 
 1. 选好任务后点击 **「批量处理勾选」**，工作台会自动切换到 **「日志」** 页，依次打开任务页、作答、提交并返回目录继续下一项。
 2. 每完成一项会自动取消勾选并更新状态与得分；过程中可随时点击 **「停止处理」**，剩余勾选会自动保留，再次点击 **「批量处理勾选」** 即可**断点续跑**。如需补交之前在时长不足时已提交过的题目，可在设置中开启 **「重做已提交题」**，开启后混合勾选不再剔除已完成项并会自动点「重新作答」重交。
-3. 若提交过快触发平台提交限流（`600001` / `600002`），默认会自动停止批量任务并保留未完成勾选；如在设置中开启 **「限流自动续跑」**（默认冷却 `3` 分钟，支持 `1–60` 分钟自定义），顶部横幅会显示实时冷却倒计时并在结束后自动继续处理，期间随时可点击 **「停止处理」** 取消倒计时。
+3. 若提交过快触发平台提交限流（`600001` / `600002`），脚本已**默认开启「限流自动续跑」**（冷却 `3` 分钟，支持 `1–60` 分钟自定义）：会自动停止当前提交并保留未完成勾选，顶部横幅显示实时倒计时，冷却结束后自动继续处理；期间随时可点击 **「停止处理」** 取消倒计时（也可在设置页关闭自动续跑）。
 
 ### 4. 单页快捷处理与自动提交
 
@@ -178,12 +180,12 @@ Edge / Chrome 首次使用需打开 `edge://extensions/`（或 `chrome://extensi
 | **排除不计分** | 关闭 | 扫描与批量勾选时自动跳过不计分任务 |
 | **词汇题录音** | 开启 | 开启时逐词跟读录音；关闭时直接翻页不录音 |
 | **重做已提交题** | 关闭 | 开启后支持 v2 / v3 已提交与解析视图自动点击「重新作答」重交，批量混合勾选不剔除已完成项 |
-| **限流自动续跑** | 关闭 | 触发 `600001` / `600002` 提交限流后自动等待冷却并续跑，顶部横幅显示实时倒计时 |
-| **限流冷却 (分钟)** | `3` | 开启限流自动续跑后的冷却等待分钟数（`1–60`） |
+| **限流自动续跑** | **开启** | 触发 `600001` / `600002` 提交限流后自动等待冷却并续跑，顶部横幅显示实时倒计时 |
+| **限流冷却 (分钟)** | `3` | 限流自动续跑等待时长（`1–60` 分钟） |
 | **跳过录音模式** | 关闭 | 可选 `仅跟读`（跳过跟读/配音/角色扮演，保留自由口语）或 `全部录音` |
 | **目标正确率** | `100` | 可填单值（如 `85`）或区间（如 `80-90`），按题组配额控分并内置 `50%` / `60%` 错题下限保护 |
 | **重做阈值与视频倍速** | `80` / `70` / `2` | 折叠项：普通题与录音题低于达标分自动重做，视频播放倍速支持 `0.25–4` |
-| **语音识别与合成 (STT / TTS)** | 关闭 | 折叠项：内置 **本地免费 TTS（Edge / Windows SAPI5，免 Key）** 以及腾讯云 ASR、硅基流动、OpenAI、Groq 等云端预设 |
+| **语音识别与合成 (STT / TTS)** | **TTS 默认开启** | 折叠项：默认启用 **本地免费 TTS（`http://127.0.0.1:18765/tts`）**，另内置腾讯云 ASR、硅基流动、OpenAI、Groq 等云端预设 |
 | **调试与配置导入导出** | — | 折叠项：支持调试日志、JSON 配置导入/导出、恢复默认；「设置」页顶部支持切换深色模式 |
 
 #### 脚本管理器扩展菜单
@@ -216,12 +218,12 @@ Edge / Chrome 首次使用需打开 `edge://extensions/`（或 `chrome://extensi
   确认已开启「允许用户脚本」并刷新页面；隐藏后可从扩展菜单点击「显示 / 隐藏工作台」恢复。误点跨源拒绝可在篡改猴管理面板 → 本脚本 →「设置」的域名白名单中重新允许。
 - **不想配大模型 API，或想纯 AI 作答？**
   官方答案接口默认开启并覆盖多数客观题，留空 API 即可使用（遇到主观题自动跳过）；想纯 AI 作答在设置中关闭「官方答案接口」即可。
-- **听力转写与无样音口语（如 `Passage 2-1` 报 `TTS 已关闭`）怎么处理？**
-  自带原声的跟读、配音与角色扮演无需配置；无样音自由 / 限时口语可直接双击本仓库的 `启动本地TTS服务.bat`，在设置 →「语音识别与合成 (STT / TTS)」选 **「本地免费 TTS」** 并保存（免付费 API Key）；听力转写需配置在线 STT 接口。
+- **听力转写与无样音口语（如 `Passage 2-1`）怎么处理？**
+  自带原声的跟读、配音与角色扮演无需配置；无样音自由 / 限时口语已默认启用本地免费 TTS，只需双击一次 `设置TTS开机自启.bat`（或临时运行 `启动本地TTS服务.bat`）即可免 Key 自动合成语音；听力转写需在设置中配置在线 STT 接口。
 - **为什么正确率已达标，平台仍显示未过关或不计成绩？**
   部分课程要求**同时满足「板块学习时间」与「正确率 ≥ 50%」**才计有效成绩。未交过的板块请用「学习时长」模式勾选 **「挂满后提交」**（填比要求多 2 分钟的时长）；之前已秒交过的板块请在设置开启 **「重做已提交题」** 再挂满重交，补完后关闭该开关。
 - **如何控分、跳过录音，以及遇到提交限流怎么办？**
-  在设置中调整 `target_accuracy`（如 `85` 或 `80-90`）与 `skip_record_mode`（`follow_aloud` / `all`）。触发平台限流（`600001` / `600002`）时脚本默认停跑并保留勾选；开启 **「限流自动续跑」**（默认 3 分钟冷却）即可自动倒计时并在冷却结束后无人值守继续。
+  在设置中调整 `target_accuracy`（如 `85` 或 `80-90`）与 `skip_record_mode`（`follow_aloud` / `all`）。触发平台限流（`600001` / `600002`）时脚本已默认开启 **「限流自动续跑」**（3 分钟倒计时冷却后自动继续），无需守在电脑前手动点击。
 - **遇到未适配题型或作答异常如何反馈？**
   带图题请先确认开启 `screenshot` 并使用多模态模型。反馈时请在题目页打开工作台「日志」→ 点击 **「导出结构」** 与 **「导出」**（已自动脱敏），附在 [Issue](https://github.com/YSJohnson/UnipusAI-Helper/issues) 中。
 

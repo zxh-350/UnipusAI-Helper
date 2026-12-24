@@ -751,7 +751,14 @@ export class SpeechSynthesizer {
       return buffer;
     } catch (error) {
       const msg = error instanceof Error ? error.message : String(error);
-      this._log(`       TTS 合成失败：${msg}`);
+      const isLocalTts =
+        engine === 'custom' &&
+        (url.includes('127.0.0.1:18765') || url.includes('localhost:18765'));
+      this._log(
+        isLocalTts
+          ? `       TTS 合成失败：${msg}（本地免费 TTS 服务未启动，请双击「启动本地TTS服务.bat」或运行一次「设置TTS开机自启.bat」）`
+          : `       TTS 合成失败：${msg}`,
+      );
       if (debugMode) {
         this._log(`       [DEBUG] TTS 失败详情：url=${url}，异常=${msg.slice(0, 200)}`);
       }

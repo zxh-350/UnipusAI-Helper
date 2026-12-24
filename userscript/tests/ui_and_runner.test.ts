@@ -4534,7 +4534,7 @@ describe('AppRunner', () => {
     session.save();
     const { win, doc } = createWindow('', 'https://ucontent.unipus.cn/pc.html?courseResourceId=1#/course-v2:abc');
     const navigate = vi.fn();
-    const options = { config: makeConfig(), session, tabId: 'tab-a', heartbeatMs: 0, relayPollMs: 0, playerReadyDelayMs: 0 };
+    const options = { config: makeConfig({ rate_limit_auto_resume: false }), session, tabId: 'tab-a', heartbeatMs: 0, relayPollMs: 0, playerReadyDelayMs: 0 };
     const runner = new AppRunner({
       ...options, win, doc, navigate,
       orchestratorFactory: () => new FakeOrchestrator({

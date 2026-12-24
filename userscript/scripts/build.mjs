@@ -20,8 +20,8 @@ const appVersion = pkg.version;
 function buildBanner({ includeExternalUpdateUrls }) {
   const updateUrlLines = includeExternalUpdateUrls
     ? [
-        '// @downloadURL  https://github.com/YSJohnson/UnipusAI-Helper/releases/latest/download/unipus-ai-helper.user.js',
-        '// @updateURL    https://github.com/YSJohnson/UnipusAI-Helper/releases/latest/download/unipus-ai-helper.user.js',
+        '// @downloadURL  https://github.com/zxh-350/UnipusAI-Helper/raw/userscript-dist/unipus-ai-helper.user.js',
+        '// @updateURL    https://github.com/zxh-350/UnipusAI-Helper/raw/userscript-dist/unipus-ai-helper.user.js',
       ]
     : [];
 
@@ -35,8 +35,8 @@ function buildBanner({ includeExternalUpdateUrls }) {
       '// @author       YSJohnson',
       '// @license      AGPL-3.0-or-later',
       `// @icon         ${appIconDataUri}`,
-      '// @homepageURL  https://github.com/YSJohnson/UnipusAI-Helper',
-      '// @supportURL   https://github.com/YSJohnson/UnipusAI-Helper/issues',
+      '// @homepageURL  https://github.com/zxh-350/UnipusAI-Helper',
+      '// @supportURL   https://github.com/zxh-350/UnipusAI-Helper/issues',
       ...updateUrlLines,
       '// @match        https://ucloud.unipus.cn/*',
       '// @match        https://ucontent.unipus.cn/*',

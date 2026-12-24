@@ -148,12 +148,14 @@ describe('dual-condition & TTS fixes', () => {
   });
 
   it('validates rate_limit_auto_resume and rate_limit_wait_minutes config defaults and bounds', () => {
-    expect(DEFAULT_CONFIG.rate_limit_auto_resume).toBe(false);
+    expect(DEFAULT_CONFIG.rate_limit_auto_resume).toBe(true);
     expect(DEFAULT_CONFIG.rate_limit_wait_minutes).toBe(3);
-    expect(validateConfig({}).rate_limit_auto_resume).toBe(false);
+    expect(DEFAULT_CONFIG.tts_engine).toBe('custom');
+    expect(DEFAULT_CONFIG.tts_custom_url).toBe('http://127.0.0.1:18765/tts');
+    expect(validateConfig({}).rate_limit_auto_resume).toBe(true);
     expect(validateConfig({}).rate_limit_wait_minutes).toBe(3);
-    expect(validateConfig({ rate_limit_auto_resume: true, rate_limit_wait_minutes: 5 })).toMatchObject({
-      rate_limit_auto_resume: true,
+    expect(validateConfig({ rate_limit_auto_resume: false, rate_limit_wait_minutes: 5 })).toMatchObject({
+      rate_limit_auto_resume: false,
       rate_limit_wait_minutes: 5,
     });
     expect(validateConfig({ rate_limit_wait_minutes: 0 }).rate_limit_wait_minutes).toBe(3);
